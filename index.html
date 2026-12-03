@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jingyu Wang (王景钰) — Computer Vision &amp; Edge Intelligence</title>
+  <meta name="description" content="Academic and engineering homepage of Jingyu Wang. Research in Computer Vision, Edge Intelligence, and Hardware-Software Co-Design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <!-- Floating Glass Header -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-mark">JW</span>
+        <span class="brand-text" id="nav-brand-name">Jingyu Wang</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#systems" data-i18n="nav.systems">Systems</a>
+        <a href="#opensource" data-i18n="nav.opensource">Open Source</a>
+        <a href="#honors" data-i18n="nav.honors">Honors</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn mono-btn" type="button" aria-label="Switch language">中 / EN</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section id="about" class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status">Seeking Fall 2027 Master's / Ph.D. Opportunities</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="hero-name">Jingyu Wang</span>
+            <span class="hero-alt-name" id="hero-alt-name">王景钰</span>
+          </h1>
+
+          <p class="hero-affiliation" id="hero-affiliation"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="tag-row" id="hero-interests"></div>
+
+          <div class="hero-links" id="hero-links"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-frame">
+            <img src="assets/avatar.jpg" alt="Jingyu Wang" class="avatar-img" id="avatar-img" />
+            <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true">
+              <div class="fallback-grid"></div>
+              <span class="fallback-monogram">JW</span>
+              <span class="fallback-sub">jyu-wang</span>
+            </div>
+          </div>
+          <div class="avatar-meta mono">
+            <span>HARBIN, CN</span>
+            <span class="sep">·</span>
+            <span>B.ENG. '28</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="section">
+      <div class="section-head">
+        <h2 class="section-title" id="title-news">News</h2>
+        <span class="section-kicker mono" id="kicker-news">TIMELINE</span>
+      </div>
+      <div class="card news-card">
+        <ul class="news-list" id="news-list"></ul>
+      </div>
+    </section>
+
+    <!-- Research & Publications Section -->
+    <section id="research" class="section">
+      <div class="section-head">
+        <h2 class="section-title" id="title-research">Research &amp; Publications</h2>
+        <span class="section-kicker mono" id="kicker-research">SELECTED WORKS</span>
+      </div>
+      <div class="pub-stack" id="pub-list"></div>
+    </section>
+
+    <!-- Selected Systems Bento Grid -->
+    <section id="systems" class="section">
+      <div class="section-head">
+        <h2 class="section-title" id="title-systems">Selected Systems &amp; Engineering</h2>
+        <span class="section-kicker mono" id="kicker-systems">HARDWARE-SOFTWARE CO-DESIGN</span>
+      </div>
+      <div class="bento-grid" id="systems-grid"></div>
+    </section>
+
+    <!-- Open Source Section -->
+    <section id="opensource" class="section">
+      <div class="section-head">
+        <h2 class="section-title" id="title-opensource">Open-Source &amp; Tooling</h2>
+        <span class="section-kicker mono" id="kicker-opensource">GITHUB.COM/JYU-WANG</span>
+      </div>
+      <div class="repo-grid" id="repo-grid"></div>
+    </section>
+
+    <!-- Selected Honors Section -->
+    <section id="honors" class="section">
+      <div class="section-head">
+        <h2 class="section-title" id="title-honors">Selected Honors</h2>
+        <span class="section-kicker mono" id="kicker-honors">COMPETITIONS</span>
+      </div>
+      <div class="card honors-card">
+        <ul class="honors-list" id="honors-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">© 2026 Jingyu Wang · Built for clarity and speed.</p>
+      <p class="mono footer-meta" id="footer-updated">LAST UPDATED · 2026.12</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="mono"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
