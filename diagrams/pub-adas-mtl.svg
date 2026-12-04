@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e4e4e7" stroke-width="0.7" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717a" />
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#fafafa" />
+  <rect width="800" height="500" fill="url(#grid)" opacity="0.6" />
+
+  <!-- Top Header Strip -->
+  <text x="36" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#2563eb" letter-spacing="1.2">ARCHITECTURE · HETEROGENEOUS EDGE ADAS</text>
+  <text x="36" y="72" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="20" font-weight="700" fill="#18181b">RK3566 + FPGA Multi-Task Perception Pipeline</text>
+  <line x1="36" y1="90" x2="764" y2="90" stroke="#e4e4e7" stroke-width="1" />
+
+  <!-- Stage 1: FPGA Domain -->
+  <rect x="36" y="122" width="208" height="288" rx="14" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.4" />
+  <rect x="52" y="138" width="110" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="64" y="154" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#2563eb">FPGA DOMAIN</text>
+
+  <rect x="52" y="180" width="176" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+  <text x="66" y="203" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#18181b">Multi-Cam Input</text>
+  <text x="66" y="222" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">MIPI / Raw Frame Sync</text>
+
+  <line x1="140" y1="236" x2="140" y2="262" stroke="#71717a" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+
+  <rect x="52" y="268" width="176" height="56" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+  <text x="66" y="291" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#18181b">Hardware ISP &amp; Resize</text>
+  <text x="66" y="310" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">Low-Latency Preproc</text>
+
+  <line x1="140" y1="324" x2="140" y2="346" stroke="#71717a" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+
+  <rect x="52" y="352" width="176" height="42" rx="9" fill="#18181b" />
+  <text x="140" y="377" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#ffffff">PCIe DMA TX Engine</text>
+
+  <!-- PCIe Link -->
+  <line x1="244" y1="266" x2="306" y2="266" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)" />
+  <rect x="250" y="236" width="52" height="20" rx="5" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="276" y="250" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#2563eb">PCIe</text>
+
+  <!-- Stage 2: RK3566 NPU Domain -->
+  <rect x="314" y="122" width="234" height="288" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+  <rect x="330" y="138" width="144" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="342" y="154" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#2563eb">RK3566 ARM + NPU</text>
+
+  <rect x="330" y="180" width="202" height="62" rx="9" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="344" y="205" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">Shared Visual Backbone</text>
+  <text x="344" y="226" font-family="ui-monospace, monospace" font-size="11" fill="#2563eb">INT8 RKNN Quantized</text>
+
+  <line x1="431" y1="242" x2="431" y2="268" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <rect x="330" y="274" width="202" height="58" rx="9" fill="#fafafa" stroke="#e4e4e7" />
+  <text x="344" y="298" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#18181b">Multi-Scale Feature Neck</text>
+  <text x="344" y="317" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">Small-Object Enhancement</text>
+
+  <line x1="431" y1="332" x2="431" y2="352" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <rect x="330" y="356" width="202" height="38" rx="9" fill="#f4f4f5" stroke="#d4d4d8" />
+  <text x="431" y="379" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#18181b">Zero-Copy Pipeline Buffer</text>
+
+  <!-- Split to Multi-Task Outputs -->
+  <path d="M 548 232 C 578 232, 576 178, 606 178" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)" />
+  <path d="M 548 266 L 606 266" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)" />
+  <path d="M 548 300 C 578 300, 576 354, 606 354" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Output Cards -->
+  <rect x="614" y="138" width="150" height="76" rx="10" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.3" />
+  <text x="628" y="164" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#18181b">Object Detection</text>
+  <text x="628" y="184" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">Vehicles / Pedestrians</text>
+  <text x="628" y="200" font-family="ui-monospace, monospace" font-size="10.5" fill="#2563eb">BDD100K Benchmark</text>
+
+  <rect x="614" y="228" width="150" height="76" rx="10" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.3" />
+  <text x="628" y="254" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#18181b">Drivable &amp; Lane</text>
+  <text x="628" y="274" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">Semantic Segmentation</text>
+  <text x="628" y="290" font-family="ui-monospace, monospace" font-size="10.5" fill="#2563eb">Shared Decoder Head</text>
+
+  <rect x="614" y="318" width="150" height="76" rx="10" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.3" />
+  <text x="628" y="344" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#18181b">Traffic Lights</text>
+  <text x="628" y="364" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">Small-Target ROI</text>
+  <text x="628" y="380" font-family="ui-monospace, monospace" font-size="10.5" fill="#2563eb">Real-Time ADAS Alert</text>
+
+  <!-- Footer Note -->
+  <text x="36" y="458" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">FIG. 01 · PLACEHOLDER VECTOR DIAGRAM — REPLACE WITH PAPER FIG.1 OR BOARD DEMO</text>
+</svg>
